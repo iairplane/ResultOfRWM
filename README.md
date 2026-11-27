@@ -1,6 +1,6 @@
 # ResultOfRWM
 
-HumanoidBench 31 个环境的 NJ、RJ、OJ 与自适应方法结果：完整数据表、细分指标，以及 248 段对比视频。
+HumanoidBench 31 个环境的 NJ、RJ、OJ 与自适应方法结果：完整数据表、31 张四方法训练曲线、细分指标，以及 248 段对比视频。
 
 [在线查看结果](https://iairplane.github.io/ResultOfRWM/)
 
