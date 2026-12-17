@@ -1,7 +1,16 @@
 # ResultOfRWM
 
-HumanoidBench 31 个环境的 NJ、RJ、OJ 与自适应方法结果：完整数据表、31 张四方法训练曲线、细分指标，以及 248 段对比视频。
+HumanoidBench 31 个环境的完整结果：DR.Q 四方法与 WIMLE 五方法，共 279 组训练、558 项百回合评估、62 张训练曲线和 558 段代表视频。
 
 [在线查看结果](https://iairplane.github.io/ResultOfRWM/)
 
-网页支持切换训练终点与验证集选点结果、同步播放四种方法的视频，并下载 Excel 和 CSV 数据。下载整个仓库后，也可以直接用浏览器打开 `index.html`。
+首页可切换 backbone、验证集选点或训练终点，以及平均回报、CVaR10、官方达标率。表格提供 Excel 与 CSV 下载；两个详细结果页提供逐任务曲线和同场景代表视频。
+
+- [全部结果](https://iairplane.github.io/ResultOfRWM/)
+- [DR.Q 四方法与视频](https://iairplane.github.io/ResultOfRWM/drq.html)
+- [WIMLE 五方法与视频](https://iairplane.github.io/ResultOfRWM/wimle/)
+- [完整 Excel](data/RWM_ALL_RESULTS_20261217.xlsx)
+
+按验证集选点、在独立 100 回合上测试后，DR.Q 有 26/30 个任务、WIMLE 有 25/30 个任务，至少一种有效方向变体超过 NJ。Kitchen 单列。前 200K NJ 预热期保存的方向变体模型不计方向收益。
+
+更新日期：2026-12-17。两轮主训练均已完成；每组 1,200,000 原生环境步，训练 seed 为 760001。下载整个仓库后，也可以直接用浏览器打开 `index.html`。

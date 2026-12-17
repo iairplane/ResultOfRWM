@@ -1,0 +1,94 @@
+{
+  "drq": {
+    "best": {
+      "tasks": 30,
+      "beats_nj": {
+        "rj": 16,
+        "adaptive": 14,
+        "oj": 16
+      },
+      "any_direction_beats_nj": 26,
+      "any_direction_beats_nj_at_least_5pct": 16,
+      "direction_winner_counts": {
+        "nj": 4,
+        "rj": 10,
+        "adaptive": 4,
+        "oj": 12
+      },
+      "adaptive_within_10pct_of_all_method_best": 16
+    },
+    "latest": {
+      "tasks": 30,
+      "beats_nj": {
+        "rj": 14,
+        "adaptive": 12,
+        "oj": 13
+      },
+      "any_direction_beats_nj": 20,
+      "any_direction_beats_nj_at_least_5pct": 16,
+      "direction_winner_counts": {
+        "nj": 10,
+        "rj": 8,
+        "oj": 8,
+        "adaptive": 4
+      },
+      "adaptive_within_10pct_of_all_method_best": 16
+    }
+  },
+  "wimle": {
+    "best": {
+      "tasks": 30,
+      "beats_nj": {
+        "oj": 17,
+        "rj": 15,
+        "adaptive": 15
+      },
+      "any_direction_beats_nj": 25,
+      "any_direction_beats_nj_at_least_5pct": 19,
+      "direction_winner_counts": {
+        "oj": 8,
+        "nj": 5,
+        "rj": 8,
+        "adaptive": 9
+      },
+      "adaptive_within_10pct_of_all_method_best": 19
+    },
+    "latest": {
+      "tasks": 30,
+      "beats_nj": {
+        "rj": 18,
+        "oj": 13,
+        "adaptive": 17
+      },
+      "any_direction_beats_nj": 24,
+      "any_direction_beats_nj_at_least_5pct": 19,
+      "direction_winner_counts": {
+        "adaptive": 9,
+        "nj": 6,
+        "oj": 7,
+        "rj": 8
+      },
+      "adaptive_within_10pct_of_all_method_best": 15
+    }
+  },
+  "adaptive_v2_budget": {
+    "selection_events": 620,
+    "probe_gradient_updates": 18600000,
+    "inherited_probe_updates": 6200000,
+    "selection_native_steps": 20394805,
+    "main_gradient_updates": 744000000,
+    "validation_native_steps": 2009348,
+    "final_test_native_steps": 4175264,
+    "main_native_steps": 37200000,
+    "additional_selection_interactions_ratio": 0.5482474462365592
+  },
+  "completion": {
+    "drq": 124,
+    "wimle": 155,
+    "total": 279,
+    "evaluations": 558,
+    "test_episodes": 55800,
+    "main_native_steps": 334800000,
+    "wimle_finished_at": "2026-12-05T13:01:17+08:00"
+  }
+}
