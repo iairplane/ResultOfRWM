@@ -1,7 +1,14 @@
 # ResultOfRWM
 
-**最新汇报：2026-12-23** · [六任务统一模型结果](https://iairplane.github.io/ResultOfRWM/reports/2026-12-23/)
+**2026-12-26 · [DAgger 多教师蒸馏](https://iairplane.github.io/ResultOfRWM/reports/2026-12-26/)**
 
+RJ 和 OJ 各用一个学生模型执行四项任务。按验证集选点后，八任务平均成功率从 34.63% 提高到 63.75%。每项在 100 个独立测试初态上复评。
+
+[成功率与平均回报曲线](https://iairplane.github.io/ResultOfRWM/reports/2026-12-26/#curves) · [曲线数据](reports/2026-12-26/curves.csv) · [逐项验证与测试](reports/2026-12-26/results.csv)
+
+[2026-12-23 · 六任务统一模型结果](https://iairplane.github.io/ResultOfRWM/reports/2026-12-23/)
+
+## 单任务结果
 
 HumanoidBench 31 个环境的完整结果：DR.Q 四方法与 WIMLE 五方法，共 279 组训练、558 项百回合评估、62 张训练曲线和 558 段代表视频。
 

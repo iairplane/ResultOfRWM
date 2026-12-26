@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAgger 多教师蒸馏 · HumanoidBench 八任务结果</title>
+<meta name="description" content="RJ 和 OJ 各用一个学生模型学习四项任务。按验证集选点后，DAgger 将八任务平均成功率从 34.63% 提高到 63.75%。">
+<style>
+:root{--ink:#172f40;--muted:#52687b;--line:#dce5e9;--accent:#086962;--tint:#e9f6f3}
+*{box-sizing:border-box}
+body{max-width:1192px;margin:0 auto;padding:0 32px;color:var(--ink);background:#fff;font:16px/1.68 system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+nav,footer,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{padding:18px 0;font-size:14px;font-weight:550}
+nav{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);margin-top:28px}
+header{padding:32px 0 28px}.tag{color:var(--accent);font-weight:650;font-size:14px;letter-spacing:.05em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.25vw,41px);letter-spacing:-.035em;line-height:1.38;margin:8px 0 12px}
+h1 em{font-style:normal;color:var(--accent)}h1 span{white-space:nowrap}h2{font-size:23px;line-height:1.4}
+h3{font-size:17px;margin:0 0 9px}p{color:#395467}.intro{font-size:17px;max-width:1060px}
+section{border-top:1px solid var(--line);padding:24px 0}
+.top p,.fine{font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:33px;margin-top:20px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;line-height:1.45}
+th{font-weight:550}th:first-child{text-align:left}
+thead th{color:var(--muted);background:#f4f7f9;font-size:14px}
+tfoot th,tfoot td,.highlight th,.highlight td{background:var(--tint);font-weight:700;border:0}
+.c2,.gain,.highlight,.tasks thead th:nth-child(4){color:var(--accent);font-weight:700}.drop{color:#af441d;font-weight:650}
+.tasks td{width:19%}.tasks td:last-child{width:15%}
+i{display:block;height:5px;margin-top:5px;background:#edf1f4;border-radius:2px}
+i::before{content:"";display:block;height:100%;width:var(--v);background:var(--c);border-radius:2px}
+.c0{--c:#95a7b5}.c1{--c:#597cbd}.c2{--c:#078677}
+.note{margin-top:16px} .method p{margin-top:10px}
+@media(max-width:940px){.grid{grid-template-columns:1fr;gap:24px}body{max-width:760px;padding:0 22px}h1{font-size:32px}}
+@media(max-width:540px){
+body{padding:0 16px;font-size:15px}header{padding:22px 0}nav,footer{font-size:13px;gap:6px}
+h1{font-size:26px}h2{font-size:20px}h3,.intro{font-size:16px}.top{gap:6px}
+.tag,.top p,.fine{font-size:13px}section{padding:20px 0}table{font-size:clamp(12px,3.4vw,15px)}
+th,td{padding:10px 5px}thead th{font-size:inherit}i{height:4px}
+}
+@media(max-width:360px){body{padding:0 10px}th,td{padding-inline:3px}}
+@media print{body{max-width:none;padding:0;font-size:11pt;print-color-adjust:exact}nav,footer{display:none}
+h1{font-size:21pt}h2{font-size:15pt}.intro,h3{font-size:11pt}.grid{grid-template-columns:1fr 1fr;gap:15px;margin-top:10px}th,td,thead th{padding:6px 3px;font-size:9pt}
+header,section{padding:12px 0}.note,.fine,.top p{font-size:10pt}section{break-inside:avoid}}
+#curves{scroll-margin-top:10px}
+#curves .fine{margin:9px 0 14px}
+.switch{display:flex;gap:3px;padding:3px;background:#edf2f5;border-radius:9px}
+.switch button{background:transparent;border:0;border-radius:6px;padding:6px 15px;font-weight:600;line-height:1.5;font-family:inherit;font-size:14px;color:var(--muted);cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--accent);color:white}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend b{width:20px;height:3px;background:var(--paint);border-radius:2px}
+.legend span:last-child{color:var(--accent);font-weight:700}
+.task-top{margin:24px 0 10px;border-top:1px solid var(--line);padding-top:18px}
+.task-top a{font-size:14px}.task-top h3{margin:0}
+#individual{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 18px}
+figure{margin:0;min-width:0;break-inside:avoid}figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:5px;font-weight:670}
+figcaption span{color:var(--muted);font-size:13px;font-weight:500}
+figure svg{display:block;width:100%;font-family:inherit;overflow:visible}
+figure text{fill:#52687b}
+#individual figcaption{font-size:15px}#individual figure{padding:10px 0 0}
+@media(max-width:940px){#individual{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.legend{font-size:12px;gap:5px 11px}.legend b{width:13px}#individual{gap:10px}#individual figcaption{font-size:14px}#individual figcaption span{font-size:12px}.switch button{padding:6px 11px}}
+@media print{.switch,.task-top a{display:none}#individual{grid-template-columns:repeat(4,1fr)}#curves{break-before:page}}
+</style>
+</head>
+<body>
+<nav><a href="../../index.html">← RWM 实验结果</a><a href="#curves">训练曲线 ↓</a></nav>
+<main>
+<header>
+<div class="tag">HumanoidBench · WIMLE · 多教师蒸馏　2026.12.26</div>
+<h1>DAgger 将八任务平均成功率从 <span>34.63% 提高到 <em>63.75%</em></span></h1>
+<p class="intro">RJ 和 OJ 各用一个学生模型学习四项任务。按验证集选点后，DAgger 在两组中都取得最高平均成功率。与起点相比，六项任务成功率提高，Walk 从 0% 提高到 95%，Pole 从 4% 提高到 73%。</p>
+</header>
+<section class="tasks">
+<div class="top"><h2>八项任务的成功率</h2><p>每项测试 100 回合。变化 = DAgger − 起点（百分点）</p></div>
+<div class="grid">
+<article>
+<h3>RJ 组</h3>
+<table aria-label="RJ 组各任务成功率">
+<thead><tr><th scope="col">任务</th><th scope="col">起点</th><th scope="col">补示范</th><th scope="col">DAgger</th><th scope="col">变化</th></tr></thead>
+<tbody>
+<tr><th scope="row">Walk</th><td class="c0">0%<i aria-hidden="true" style="--v:0%"></i></td><td class="c1">35%<i aria-hidden="true" style="--v:35%"></i></td><td class="c2">95%<i aria-hidden="true" style="--v:95%"></i></td><td class="gain">+95</td></tr>
+<tr><th scope="row">Stand</th><td class="c0">1%<i aria-hidden="true" style="--v:1%"></i></td><td class="c1">26%<i aria-hidden="true" style="--v:26%"></i></td><td class="c2">41%<i aria-hidden="true" style="--v:41%"></i></td><td class="gain">+40</td></tr>
+<tr><th scope="row">Window</th><td class="c0">34%<i aria-hidden="true" style="--v:34%"></i></td><td class="c1">28%<i aria-hidden="true" style="--v:28%"></i></td><td class="c2">39%<i aria-hidden="true" style="--v:39%"></i></td><td class="gain">+5</td></tr>
+<tr><th scope="row">Sit Hard</th><td class="c0">66%<i aria-hidden="true" style="--v:66%"></i></td><td class="c1">65%<i aria-hidden="true" style="--v:65%"></i></td><td class="c2">84%<i aria-hidden="true" style="--v:84%"></i></td><td class="gain">+18</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">平均</th><td>25.25%</td><td>38.50%</td><td>64.75%</td><td class="gain">+39.5</td></tr></tfoot>
+</table>
+</article>
+<article>
+<h3>OJ 组</h3>
+<table aria-label="OJ 组各任务成功率">
+<thead><tr><th scope="col">任务</th><th scope="col">起点</th><th scope="col">补示范</th><th scope="col">DAgger</th><th scope="col">变化</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sit Simple</th><td class="c0">93%<i aria-hidden="true" style="--v:93%"></i></td><td class="c1">82%<i aria-hidden="true" style="--v:82%"></i></td><td class="c2">82%<i aria-hidden="true" style="--v:82%"></i></td><td class="drop">−11</td></tr>
+<tr><th scope="row">Crawl</th><td class="c0">79%<i aria-hidden="true" style="--v:79%"></i></td><td class="c1">93%<i aria-hidden="true" style="--v:93%"></i></td><td class="c2">96%<i aria-hidden="true" style="--v:96%"></i></td><td class="gain">+17</td></tr>
+<tr><th scope="row">Pole</th><td class="c0">4%<i aria-hidden="true" style="--v:4%"></i></td><td class="c1">42%<i aria-hidden="true" style="--v:42%"></i></td><td class="c2">73%<i aria-hidden="true" style="--v:73%"></i></td><td class="gain">+69</td></tr>
+<tr><th scope="row">Run</th><td class="c0">0%<i aria-hidden="true" style="--v:0%"></i></td><td class="c1">0%<i aria-hidden="true" style="--v:0%"></i></td><td class="c2">0%<i aria-hidden="true" style="--v:0%"></i></td><td class="">0</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">平均</th><td>44.00%</td><td>54.25%</td><td>62.75%</td><td class="gain">+18.75</td></tr></tfoot>
+</table>
+</article>
+</div>
+<p class="note">Sit Simple 从 93% 降到 82%。Run 在五种方案下均未达到成功标准。</p>
+</section>
+<section class="method">
+<h2>DAgger 怎样训练学生模型？</h2>
+<p>补充教师示范时，教师自己执行动作，学生模仿教师的轨迹。用 <strong>DAgger（Dataset Aggregation）</strong> 时，学生自己执行动作，教师为学生实际遇到的状态给出动作示范。这些状态和示范动作会加入下一轮训练，让学生有机会学会走偏后如何调整。测试时只用学生模型。</p>
+<p>两种方案每个模型都新增 12 万步数据。按验证集选点后，补充教师示范的八任务平均成功率为 <strong>46.38%</strong>，DAgger 达到 <strong>63.75%</strong>，高出约 <strong>17.4 个百分点</strong>。</p>
+</section>
+<section id="curves">
+<div class="top">
+  <h2>训练过程中的验证曲线</h2>
+  <div class="switch" role="group" aria-label="曲线显示指标">
+    <button type="button" aria-pressed="true">成功率</button><button type="button" aria-pressed="false">平均回报</button>
+  </div>
+</div>
+<p class="fine">横轴为续训新增的参数更新次数，1k 表示 1,000 次。每项任务固定 20 个验证初态，与测试集分开。虚线标记 DAgger 选中的模型。</p>
+<div class="legend" aria-label="五种方案"></div>
+<div class="grid" id="groups"></div>
+<div class="top task-top"><h3>DAgger 逐任务表现</h3><a href="curves.csv" download>下载曲线数据 ↓</a></div>
+<div id="individual"></div>
+<script type="application/json" id="series">{"RJ":{"methods":{"原数据续训":[[31.25,343.79],[25,348.76],[21.25,300.91],[28.75,385.52],[22.5,317.28],[26.25,395.82]],"补充教师示范":[[31.25,343.79],[27.5,373.53],[26.25,371.56],[25,352.52],[27.5,373.76],[41.25,476.71]],"独立动作输出层":[[31.25,343.79],[26.25,345.78],[16.25,269.98],[28.75,381.68],[25,338.08],[28.75,406.57]],"腿部动作加权":[[31.25,343.79],[25,320.48],[17.5,273.54],[31.25,388.99],[25,348.45],[27.5,408.72]],"DAgger":[[31.25,343.79],[40,535.35],[42.5,524.21],[62.5,646.53],[42.5,477.69],[62.5,635.43]]},"tasks":{"Walk":[[0,104.3],[25,548.1],[35,637.9],[95,883.8],[25,354.02],[95,904.74]],"Stand":[[0,222.34],[15,484.93],[10,400.36],[35,608.35],[35,562.57],[20,440.43]],"Window":[[50,379.37],[55,444.47],[60,454.43],[30,275.85],[30,254.62],[45,364.67]],"Sit Hard":[[75,669.16],[65,663.89],[65,604.17],[90,818.13],[80,739.55],[90,831.88]]},"pick":9000},"OJ":{"methods":{"原数据续训":[[43.75,464.87],[35,423.25],[47.5,476.82],[42.5,471.26],[46.25,522.64],[48.75,508.2]],"补充教师示范":[[43.75,464.87],[47.5,502.25],[42.5,486.58],[42.5,471.5],[56.25,583.58],[51.25,566.5]],"独立动作输出层":[[43.75,464.87],[41.25,437.07],[48.75,512.76],[38.75,463.77],[46.25,533.05],[56.25,593.42]],"腿部动作加权":[[43.75,464.87],[46.25,465.71],[42.5,478.6],[42.5,489.91],[50,559.45],[46.25,516.84]],"DAgger":[[43.75,464.87],[46.25,517.68],[43.75,538.29],[55,582.24],[58.75,641.42],[52.5,567.66]]},"tasks":{"Sit Simple":[[95,898.31],[65,719.06],[30,528.32],[60,663.5],[95,897.06],[75,746.48]],"Crawl":[[75,793.75],[85,839.96],[95,914.97],[100,912.96],[95,909.9],[85,830.52]],"Pole":[[5,139.67],[35,453.11],[50,561.19],[60,655.24],[45,571.11],[50,560.17]],"Run":[[0,27.74],[0,58.58],[0,148.68],[0,97.26],[0,187.61],[0,133.5]]},"pick":12000}}</script>
+<script src="curves.js"></script>
+</section>
+<section>
+<h2>五种续训方案对比</h2>
+<div class="grid">
+<article><h3>按验证集选点</h3>
+<table><thead><tr><th scope="col">方案</th><th scope="col">RJ</th><th scope="col">OJ</th><th scope="col">八项平均</th></tr></thead>
+<tbody>
+<tr><th scope="row">原数据续训</th><td>25.25%</td><td>45.50%</td><td>35.38%</td></tr>
+<tr><th scope="row">补充教师示范</th><td>38.50%</td><td>54.25%</td><td>46.38%</td></tr>
+<tr><th scope="row">独立动作输出层</th><td>28.75%</td><td>50.25%</td><td>39.50%</td></tr>
+<tr><th scope="row">腿部动作加权</th><td>25.00%</td><td>48.00%</td><td>36.50%</td></tr>
+<tr class="highlight"><th scope="row">DAgger</th><td>64.75%</td><td>62.75%</td><td>63.75%</td></tr></tbody></table>
+</article>
+<article><h3>训练终点</h3>
+<table><thead><tr><th scope="col">方案</th><th scope="col">RJ</th><th scope="col">OJ</th><th scope="col">八项平均</th></tr></thead>
+<tbody>
+<tr><th scope="row">原数据续训</th><td>26.50%</td><td>45.50%</td><td>36.00%</td></tr>
+<tr><th scope="row">补充教师示范</th><td>38.50%</td><td>55.25%</td><td>46.88%</td></tr>
+<tr><th scope="row">独立动作输出层</th><td>28.75%</td><td>50.25%</td><td>39.50%</td></tr>
+<tr><th scope="row">腿部动作加权</th><td>26.75%</td><td>44.25%</td><td>35.50%</td></tr>
+<tr class="highlight"><th scope="row">DAgger</th><td>64.25%</td><td>55.50%</td><td>59.88%</td></tr></tbody></table>
+</article>
+</div>
+<p class="note">DAgger 的 RJ 模型在新增 9,000 次更新时入选，OJ 在 12,000 次时入选。继续训练到 15,000 次更新，RJ 平均成功率维持在 64% 左右，OJ 从 62.75% 降至 55.50%。</p>
+</section>
+<section class="method">
+<h2>评估方式</h2>
+<p class="fine">每组的五个方案从相同的学生模型和优化器状态出发，共用一个训练种子。每新增 3,000 次更新，每任务验证 20 回合，按四项平均成功率为整组选择一个共同检查点，同分时选择平均归一化回报更高的模型。</p>
+<p class="fine">起点、选中的模型和训练终点都在相同的 100 个新测试初态上复评。组内四项和全体八项均按任务等权平均。独立动作输出层为每个任务单独输出动作，腿部加权将 Walk、Stand、Pole 和 Run 的腿部动作损失权重设为 4 倍。</p>
+</section>
+</main>
+<footer><a href="../2026-12-23/index.html">← 12 月 23 日 · 六任务统一模型</a><a href="results.csv" download>下载验证和测试记录（CSV）</a></footer>
+</body>
+</html>
