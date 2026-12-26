@@ -1,11 +1,11 @@
 (() => {
   const groups = JSON.parse(document.querySelector('#series').textContent);
   const styles = {
-    '原数据续训':     {ink: '#787878', dash: '3 4', shape: 'M-3 -3H3V3H-3Z'},
-    '补充教师示范':   {ink: '#333', dash: '10 4', shape: 'M0 -4L4 3H-4Z'},
-    '独立动作输出层': {ink: '#555', dash: '7 3 2 3', shape: 'M0 -4L4 0L0 4L-4 0Z'},
-    '腿部动作加权':   {ink: '#777', dash: '1 4', shape: 'M-3.4 -3.4L3.4 3.4M-3.4 3.4L3.4 -3.4'},
-    'DAgger':        {ink: '#000', dash: 'none'}
+    '原数据续训':     {ink: '#68778b', dash: '3 4', shape: 'M-3 -3H3V3H-3Z'},
+    '补充教师示范':   {ink: '#3167c4', dash: '10 4', shape: 'M0 -4L4 3H-4Z'},
+    '独立动作输出层': {ink: '#c45c10', dash: '7 3 2 3', shape: 'M0 -4L4 0L0 4L-4 0Z'},
+    '腿部动作加权':   {ink: '#9758b5', dash: '1 4', shape: 'M-3.4 -3.4L3.4 3.4M-3.4 3.4L3.4 -3.4'},
+    'DAgger':        {ink: '#007d72', dash: 'none'}
   };
   const steps = ['0', '3k', '6k', '9k', '12k', '15k'];
   const buttons = document.querySelectorAll('#curves button');
