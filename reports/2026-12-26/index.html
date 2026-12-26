@@ -31,6 +31,7 @@ i{display:block;height:5px;margin-top:5px;background:#eee;border-radius:2px}
 i::before{content:"";display:block;height:100%;width:var(--v);background:var(--c);border-radius:2px}
 .c0{--c:#aaa}.c1{--c:#626262}.c2{--c:#111}
 .note{margin-top:16px} .method p{margin-top:10px}
+.method ol{padding-left:1.5em;color:#303030;margin:12px 0}.method li+li{margin-top:6px}
 @media(max-width:940px){.grid{grid-template-columns:1fr;gap:24px}body{max-width:760px;padding:0 22px}h1{font-size:32px}}
 @media(max-width:540px){
 body{padding:0 16px;font-size:15px}header{padding:22px 0}nav,footer{font-size:13px;gap:6px}
@@ -105,9 +106,14 @@ figure text{fill:#505050}
 <p class="note">Sit Simple 从 93% 降到 82%。Run 在五种方案下均未达到成功标准。</p>
 </section>
 <section class="method">
-<h2>教师示范和学生试错有什么区别？</h2>
-<p>补充教师示范时，教师自己执行动作，学生模仿教师的轨迹。用 <strong>DAgger（Dataset Aggregation）</strong> 时，学生自己执行动作，教师为学生实际遇到的状态给出动作示范。这些状态和示范动作会加入下一轮训练，让学生有机会学会走偏后如何调整。测试时只用学生模型。</p>
-<p>两种方案每个模型都新增 12 万步数据。按验证集选点后，补充教师示范的八任务平均成功率为 <strong>46.38%</strong>，DAgger 达到 <strong>63.75%</strong>，高出约 <strong>17.4 个百分点</strong>。</p>
+<h2>学生执行，教师标注</h2>
+<p>这次做 DAgger 时，我们从已蒸馏好的 RJ 和 OJ 两个学生模型出发，各自继续训练 5 轮。</p>
+<ol>
+<li><strong>学生自己跑。</strong>每轮，学生在组内四个任务上各跑 6,000 步。</li>
+<li><strong>教师逐步标注。</strong>每一步，我们把学生看到的状态交给对应的单任务教师，记录教师会做的动作。模拟器始终执行学生的动作，教师不接管。</li>
+<li><strong>混合数据再训练。</strong>每批样本一半来自原始蒸馏数据，一半来自历轮累积的学生状态和教师标注。每轮更新 3,000 次，再让更新后的学生去跑下一轮。</li>
+</ol>
+<p>每个学生共采集 12 万步，测试时独立完成四项任务。按验证集选点后，八任务平均成功率为 <strong>63.75%</strong>，比同等采集量下只补充教师示范的 <strong>46.38%</strong> 高约 <strong>17.4 个百分点</strong>。</p>
 </section>
 <section id="curves">
 <div class="top">
