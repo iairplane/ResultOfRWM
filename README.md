@@ -1,6 +1,6 @@
 # ResultOfRWM
 
-**2026-12-26 · [DAgger 多教师蒸馏](https://iairplane.github.io/ResultOfRWM/reports/2026-12-26/)**
+**2026-12-26 · [蒸馏的几种尝试](https://iairplane.github.io/ResultOfRWM/reports/2026-12-26/)**
 
 RJ 和 OJ 各用一个学生模型执行四项任务。按验证集选点后，八任务平均成功率从 34.63% 提高到 63.75%。每项在 100 个独立测试初态上复评。
 
