@@ -1,0 +1,136 @@
+:root{--ink:#111;--muted:#545454;--hair:#d5d5d5;--wash:#f4f4f4}
+*{box-sizing:border-box}
+body{max-width:1200px;margin:0 auto;padding:0 36px;font:16px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:white}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+p,figure,h1,h2{margin:0}
+p{color:#333}
+nav,footer,.row,figcaption,nav div,.legend,.legend span,aside{display:flex;align-items:center}
+nav,footer,.row,figcaption{justify-content:space-between;gap:10px}
+nav,footer{padding:19px 0;font-size:14px;font-weight:560}
+nav div{gap:26px}
+nav{border-bottom:1px solid #222}
+footer{border-top:1px solid #222;flex-wrap:wrap;color:#444;margin-top:4px}
+footer a{color:#111}
+header{display:grid;grid-template-columns:1fr 272px;gap:54px;align-items:center;padding:36px 0 32px}
+.tag{font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--muted)}
+h1{font-size:clamp(30px,3.15vw,43px);line-height:1.35;letter-spacing:-.038em;margin:10px 0 14px;text-wrap:balance}
+h1 span{display:inline-block}.lead{font-size:18px;max-width:760px;text-wrap:pretty}.lead strong{white-space:nowrap}
+strong{color:#111}
+aside{flex-direction:column;align-items:flex-start;border-left:1px solid var(--hair);padding-left:38px;font-size:14px;font-weight:570}
+aside strong{font-size:69px;font-weight:680;letter-spacing:-.065em;line-height:1.12;margin:5px 0 10px}
+aside strong span{font-size:.62em;letter-spacing:-.03em;margin-left:3px}
+section{padding:27px 0;border-top:1px solid var(--hair);scroll-margin-top:6px}
+h2{font-size:23px;line-height:1.4;letter-spacing:-.02em}
+.pair,.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.how h2{font-size:19px;letter-spacing:0;margin-bottom:7px}
+.how h2 span{font-weight:560;padding-left:9px;font-size:17px}
+.how{padding:22px 0 24px}
+.how p{font-size:15.5px;line-height:1.75}
+.row p,.sub{font-size:14px;color:var(--muted)}.sub{margin:8px 0 14px}
+#results .pair{margin-top:16px}
+table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap;font-size:15px}
+caption{text-align:left;font-size:17px;font-weight:680;margin-bottom:8px}
+th,td{padding:10px;line-height:1.45;border-bottom:1px solid #ddd}
+th:first-child{text-align:left;font-weight:550}
+thead th{background:var(--wash);color:#484848;font-weight:540;font-size:14px}
+.tasks td{width:19%}.tasks td:last-child{width:15%}
+.tasks tbody td i{display:block;height:4px;margin-top:5px;margin-left:auto;background:#aaa}
+.tasks td:nth-child(3) i{background:#727272}
+.tasks td:nth-child(4) i{background:#111}
+.tasks td:nth-child(4),.tasks thead th:nth-child(4),.tasks td:last-child{color:#111;font-weight:690}
+tfoot tr,table .moe{background:var(--wash);font-weight:700;border-top:1.5px solid #111;border-bottom:1px solid #111}
+tfoot tr th:first-child,.moe th:first-child{font-weight:700}
+tfoot td i{display:none}
+.takeaway{margin-top:18px;font-size:15px}
+button{font:inherit;font-size:14px;font-weight:575;color:#111;border:1px solid #999;background:#fff;border-radius:6px;padding:6px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#111;color:white;border-color:#111}
+#charts{--moe:#006ca8;--dagger:#505050}
+#charts .moe{--c:var(--moe)}
+#charts .dagger{--c:var(--dagger)}
+#charts .kl{--c:#bd530d}
+#charts .critic{--c:#8252a3}
+#charts .handoff{--c:#0a8062}
+.legend{flex-wrap:wrap;gap:6px 24px;font-size:14px;margin:12px 0 15px}
+.legend span{gap:8px}
+.legend span.moe{font-weight:680}
+.legend i{width:34px;border-top:3px solid var(--c);position:relative}
+.legend .dagger i,.legend .critic i{border-top:2px dashed var(--c)}
+.legend i::after{content:"";width:7px;height:7px;position:absolute;top:-5px;left:14px;border-radius:50%;background:var(--c)}
+.legend .dagger i::after{border-radius:0}
+#charts:not(.all) .other{display:none}
+figure{position:relative;min-width:0;break-inside:avoid}
+figcaption{font-size:17px;line-height:1.5;font-weight:670;gap:4px}
+figcaption span{color:var(--muted);font-size:13px;font-weight:500}
+figure svg{display:block;width:100%;overflow:visible;margin-top:7px;cursor:crosshair}
+.grid path{fill:none;stroke:#ddd;stroke-width:1}
+.grid text{font-size:14px;fill:#505050}
+.line{fill:var(--c);pointer-events:none}
+.line polyline{stroke:var(--c);stroke-width:2.3;stroke-linejoin:round;fill:none}
+.line.moe polyline{stroke-width:3.2}
+.line.dagger polyline{stroke-dasharray:7 5}
+.line.other polyline{stroke-width:1.75}
+.line.critic polyline{stroke-dasharray:3 3}
+.line.kl polyline{stroke-dasharray:10 3 2 3}
+.pointer{visibility:hidden;stroke:#777;stroke-dasharray:2 3}
+.minis{margin-top:22px;gap:24px 21px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.taskchart figcaption{font-size:15px}
+.taskchart .grid text{font-size:12px}
+.taskchart .line polyline{stroke-width:1.8}
+.taskchart .line.moe polyline{stroke-width:2.5}
+.tooltip{position:absolute;top:24px;z-index:2;pointer-events:none;background:#fff;border:1px solid #aaa;padding:7px 10px;border-radius:6px;box-shadow:0 3px 10px #0001;white-space:nowrap;font-size:13px;line-height:1.6}
+.tooltip div{display:flex;gap:9px;justify-content:space-between;align-items:center}
+.tooltip i{display:inline-block;width:7px;height:7px;background:var(--c);border-radius:50%;margin-right:5px}
+#compare .sub{min-height:3.3em}
+#compare td,#compare th{padding:9px 8px}
+.bars{display:grid;gap:18px;margin-top:23px}
+.bar{display:grid;grid-template-columns:124px 1fr 68px;align-items:center;gap:8px;font-size:15px}
+.bar div{background:#eee}
+.bar i{display:block;height:11px;background:#919191}
+.bar b{text-align:right;font-weight:500}
+.focus i{background:#111}.focus,.focus b{font-weight:720}
+@media(max-width:1030px){
+ body{padding:0 24px}header{grid-template-columns:1fr 225px;gap:23px}aside{padding-left:22px}aside strong{font-size:60px}
+ .pair{gap:24px}td,th,#compare td,#compare th{padding:9px 6px}table,thead th{font-size:14px}
+}
+@media(max-width:900px){
+ body{max-width:720px}.pair{grid-template-columns:1fr;gap:21px}
+ header{display:block;padding:25px 0}aside{display:none}
+ .row{align-items:flex-start;flex-direction:column;gap:7px}
+ #curves .row{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .minis{grid-template-columns:1fr 1fr}
+ .sub,#compare .sub{min-height:0}
+ .bars{margin-top:15px;gap:14px}
+}
+@media(max-width:560px){
+ body{padding:0 16px}nav,footer{font-size:13px;padding:14px 0}nav div{gap:12px}
+ h1{font-size:clamp(21px,6.4vw,30px)}h2{font-size:20px}
+ .tag,.sub,.row p{font-size:13px}.lead{font-size:16px}
+ .how h2{font-size:17px;margin-bottom:4px}.how h2 span{font-size:15px}
+ .how p,.takeaway{font-size:14px}.how,.pair{gap:17px}
+ header,section,.how{padding:19px 0}
+ table,thead th{font-size:clamp(11px,3.4vw,15px)}th,td,#compare td,#compare th{padding:9px 4px}
+ .legend{gap:4px 13px;font-size:12px}.legend i{width:28px}.legend i::after{left:11px}
+ .minis{gap:18px 13px}.taskchart figcaption{font-size:14px}.taskchart figcaption span{font-size:12px}
+ .grid text{font-size:17px}.taskchart .grid text{font-size:15px}.line.moe polyline{stroke-width:3.6}
+ button{font-size:12px;padding:5px 8px}.tooltip{font-size:11px;max-width:100%;padding:4px 6px}
+ .bar{grid-template-columns:108px 1fr 58px;gap:5px;font-size:13.5px}
+}
+@media(max-width:365px){
+ body{padding:0 10px}nav{font-size:12px}nav div{gap:7px}
+ th,td,#compare td,#compare th{padding-inline:2px}.minis{grid-template-columns:1fr}
+}
+@media print{
+ @page{size:A4;margin:13mm}
+ body{max-width:none;padding:0;font-size:10pt;print-color-adjust:exact}
+ nav,footer,button,aside,.tooltip{display:none}
+ header{padding:0 0 14px;display:block}h1{font-size:22pt}h2{font-size:14pt}
+ .lead,.how p,.takeaway{font-size:10pt}.how h2,.how h2 span{font-size:11pt}
+ .pair{grid-template-columns:1fr 1fr;gap:18px}.row{display:block}
+ .row p,.sub,.legend,.tag{font-size:9pt}
+ table,thead th{font-size:8pt}th,td,#compare th,#compare td{padding:6px 3px}
+ section,.how{padding:15px 0}.minis{grid-template-columns:repeat(4,1fr);gap:14px}
+ #curves{break-before:page}.bars{gap:10px}.bar{font-size:9pt;grid-template-columns:94px 1fr 56px}
+ #compare{break-inside:avoid}.pointer{display:none}
+}

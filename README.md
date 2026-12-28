@@ -1,5 +1,11 @@
 # ResultOfRWM
 
+**2026-12-28 · [把八个单任务策略蒸馏到两个模型](https://iairplane.github.io/ResultOfRWM/reports/2026-12-28/)**
+
+RJ、OJ 各用一个学生模型学习四项任务。每组从同一份 DAgger 权重续训 15,000 次，在相同测试场景下，DAgger + MoE 比单独续训 DAgger 多成功 48 回合。八项平均成功率从 62.13% 提高到 68.13%。
+
+[验证成功率曲线](https://iairplane.github.io/ResultOfRWM/reports/2026-12-28/#curves) · [曲线数据](reports/2026-12-28/curves.csv) · [逐项测试结果](reports/2026-12-28/results.csv)
+
 **2026-12-26 · [蒸馏的几种尝试](https://iairplane.github.io/ResultOfRWM/reports/2026-12-26/)**
 
 RJ 和 OJ 各用一个学生模型执行四项任务。按验证集选点后，八任务平均成功率从 34.63% 提高到 63.75%。每项在 100 个独立测试初态上复评。
