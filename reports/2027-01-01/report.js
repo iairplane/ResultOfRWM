@@ -115,11 +115,43 @@ function plot(id,series,names,opt){
     }
   };
 }
-let sp=0,sb=2,sm=0,st=0,mode=0;
+let sp=0,sb=2,sm=1,st=0,mode=0;
+function rewardSummary(entries){
+  const all=entries.flat();
+  const higher=(row,m,ref)=>row[m][1]>row[ref][1];
+  const nWins=(rows,test)=>rows.filter(test).length;
+  const any=(row,ref)=>higher(row,'rj',ref)||higher(row,'oj',ref);
+  const byAlgorithm=[...entries,all];
+  for(const ref of ['original','nj']){
+    const base=ref==='original';
+    const candidates=base?methods.slice(1):methods.slice(2);
+    const header=['算法',...candidates.map(m=>m.toUpperCase()),'RJ 或 OJ'];
+    if(base)header.push('三者任一');
+    const rows=byAlgorithm.map((items,j)=>{
+      const total=j===entries.length;
+      const ratio=n=>n+' / '+items.length;
+      const singles=candidates.map(m=>td(nWins(items,e=>higher(e,m,ref)))).join('');
+      const pair=td(ratio(nWins(items,e=>any(e,ref))),'win');
+      const triple=base?td(ratio(nWins(items,e=>any(e,ref)||higher(e,'nj',ref)))):'';
+      return '<tr'+(total?' class="mean"':'')+'>'+th(total?'合计':algorithms[j])+singles+pair+triple+'</tr>';
+    });
+    table(base?'rewardBase':'rewardNJ',head(header),rows.join(''),'平均回报超过'+(base?'原版':'NJ')+'的任务数');
+  }
+  const unique=new Set(all.filter(e=>any(e,'original')).map(e=>e.id));
+  const active=nWins(all,e=>['rj','oj'].some(m=>!e[m][4]&&higher(e,m,'original')));
+  $('rewardPhase').textContent=phaseNames[sp]+'　/　每项 100 回合';
+  $('rewardNote').textContent='同一算法、同一任务只计一次，持平不计。三者指 NJ、RJ、OJ。合计 '+all.length+' 组比较中，RJ 或 OJ 超过原版的结果覆盖 '+unique.size+' 种任务。'+
+    (active<nWins(all,e=>any(e,'original'))?'只计已启用 RJ 或 OJ 的胜场，超过原版的有 '+active+' / '+all.length+' 组。':'');
+  const p=phases[sp],paired=idx.filter(i=>single.sac[p].original[i]&&single.drq[p].original[i]);
+  const diff=paired.map(i=>single.drq[p].original[i][1]-single.sac[p].original[i][1]);
+  $('rewardCompare').textContent='只比较两种原版算法，DR.Q 在 '+nWins(diff,d=>d>0)+' 项上回报更高，SAC 在 '+nWins(diff,d=>d<0)+' 项上更高，另有 '+nWins(diff,d=>d===0)+' 项持平。';
+}
 function mainSummary(){
   const p=phases[sp];
+  const entries=[];
   const rows=backbones.map((b,j)=>{
     const d=single[b][p], common=idx.filter(i=>methods.every(m=>d[m][i]));
+    entries.push(common.map(i=>({id:i,original:d.original[i],nj:d.nj[i],rj:d.rj[i],oj:d.oj[i]})));
     const scores=methods.map(m=>avg(common.map(i=>d[m][i][0])));
     const row=mode===0?cells(scores,0,{pretty:pct}):td('—')+methods.slice(1).map(m=>{
       const counts=[0,0,0];
@@ -129,6 +161,7 @@ function mainSummary(){
     return tr(th(algorithms[j])+td(common.length)+row);
   }).join('');
   table('overview',head(['算法','任务数',...variants]),rows,'单任务汇总');
+  rewardSummary(entries);
   $('singleNote').textContent=(mode?'按成功率逐任务对比同一算法原版，列出胜 / 平 / 负。':'各任务等权，粗体标出每行最高平均成功率。')+
     (sp>=2?'DR.Q 有 13 组缺测，汇总取四种方法都有成绩的 25 项。':'所有 372 组均有测试成绩。')+
     (sp%2===0?' 选点由验证集确定，* 表示选在 NJ 预热期。':'');
@@ -165,9 +198,9 @@ function taskTables(){
   curve();
 }
 tabs('sPhase',phaseNames,sp,i=>{sp=i;mainSummary();taskTables();});
-tabs('sSummary',['平均成功率','胜 / 平 / 负'],0,i=>{mode=i;mainSummary();});
+tabs('sSummary',['平均成功率','成功率胜 / 平 / 负'],0,i=>{mode=i;mainSummary();});
 tabs('sBase',algorithms,sb,i=>{sb=i;taskTables();});
-select('sMetric',metrics,i=>{sm=i;taskTables();});
+select('sMetric',metrics,i=>{sm=i;taskTables();},sm);
 select('sTask',tasks.map(t=>t.name),i=>{
   st=i;curve();
   const box=$('singleTasks'),r=box.querySelector('tr.selected');
@@ -245,16 +278,35 @@ function runTable(){
   const rows=v.map(a=>runOrder.map(i=>a[i][rm]));
   const best=runOrder.map((_,i)=>wins(rows.map(row=>row[i])));
   const high=wins(v.map(rate));
-  table('rTable',head(['方案','更新次数','Run','Sit Simple','Crawl','Pole',rm===0?'平均成功率':'Run 成功率','有效跑步占比']),
-    rows.map((d,i)=>tr(th(names[i])+td(count(rp===1||rp===3?paths[i].target:paths[i].best))+
-       d.map((val,j)=>td(fmt(val,rm),val===best[j]?'win':'')).join('')+
-       (rm===0?td(pct(rate(v[i])),rate(v[i])===high?'win':''):td(fmt(v[i][runID][0],0)))+
-       td(pct(v[i][runID][3])))).join(''),'Run 专项各方案'+metrics[rm]);
+  const teacher=single.wimle[rp>=2?'fresh_best':'best'];
+  const experts=runOrder.map(i=>teacher.oj[i]);
+  const ref=rp===4?'':'<tr class="teacher">'+th('4 个 OJ 教师')+td(fmt(experts[0][rm],rm))+
+    td(rm===0?pct(rate(experts)):fmt(experts[0][0],0))+experts.slice(1).map(d=>td(fmt(d[rm],rm))).join('')+td('—')+td('—')+'</tr>';
+  table('rTable',head(['模型 / 续训方式','Run',rm===0?'四项平均成功率':'Run 成功率','Sit Simple','Crawl','Pole','续训次数','有效跑步占比']),
+    ref+rows.map((d,i)=>{
+       const scores=d.map((val,j)=>td(fmt(val,rm),val===best[j]?'win':''));
+       const summary=rm===0?td(pct(rate(v[i])),rate(v[i])===high?'win':''):td(fmt(v[i][runID][0],0));
+       return tr(th(names[i])+scores[0]+summary+scores.slice(1).join('')+
+         td(count(rp===1||rp===3?paths[i].target:paths[i].best))+td(pct(v[i][runID][3])));
+    }).join(''),'Run 专项各方案'+metrics[rm]);
+  $('rNote').textContent=rp===4?'确认集只评估四个学生，用于选择续训方案。':
+    '首行每项用一位独立教师，后四行每行用一个模型完成全部四项。粗体比较学生。替换教师组的 Run 教师为 NJ（成功率 '+fmt(teacher.nj[runID][0],0)+'）。'+
+    (rp%2===0?'学生按 Run 验证成功率优先选点。':'教师保持固定，学生均取续训终点。');
 }
 tabs('rPhase',[...phaseNames,'确认集'],rp,i=>{rp=i;runTable();});
 select('rMetric',metrics,i=>{rm=i;runTable();});
 runTable();
 trainingCurves('rPlot',[paths[0],paths[2],paths[1],paths[3]],[names[0],names[2],names[1],names[3]],60000,{task:runID,div:6,name:'Run 专项验证成功率'});
+const runTeachers=['original','nj',tasks[runID].route.toLowerCase()];
+table('runGroup',head(['教师','单任务成功率','14 任务学生成功率']),
+  group14.map((d,j)=>tr(th(['WIMLE','NJ',tasks[runID].route][j])+
+    td(fmt(single.wimle.fresh_best[runTeachers[j]][runID][0],0))+td(fmt(d.tests.fresh_best[runID][0],0)))).join(''),'Run 单任务教师与 14 任务学生的成功率');
+$('runStep').textContent=count(latestCommon)+' 次更新 · Run 各 20 回合';
+table('runUnified',head(['教师方案','Run 成功率','Run 平均回报']),
+  uni.map((d,j)=>{
+    const run=d.v[latestCommon][runID];
+    return tr(th(labels[j])+td(fmt(run[0],0))+td(fmt(run[1],1)));
+  }).join(''),'31 任务学生的 Run 验证表现');
 let ap=0,am=0;
 function adaptiveTable(){
   const p=phases[ap],arr=[adaptive.drq[p],adaptive.wimle[p]];

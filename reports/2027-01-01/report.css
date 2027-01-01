@@ -63,6 +63,15 @@ tbody tr:hover>*{background:#f7f7f7}
 #overview td{width:18%}
 #overview td:nth-child(2){width:12%}
 #overview .win,#gSummary .win,#rTable .win{font-weight:750}
+#single .split.reward{margin-top:0;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+.reward td,.reward th{padding:10px 12px}
+.reward td{font-size:16px}
+.reward .mean td.win{background:#171717;color:#fff}
+.reward td.win{font-weight:700}
+#rewardCompare{margin-top:3px}
+#rTable .teacher>*{color:#555;background:#fafafa}
+#rTable .teacher+tr>*{border-top:1px solid #aaa}
+#rTable td,#rTable th{padding-inline:10px}
 .tasklist{max-height:372px;overscroll-behavior:contain}
 .tasklist thead{position:sticky;top:0;z-index:2}
 .tasklist th,.tasklist td,#matrix td,#matrix th{padding:9px 10px}
@@ -115,7 +124,7 @@ dd{color:#444}
 footer{margin-bottom:24px}
 @media(max-width:970px){
  header,.split,#single .split{gap:25px}
- .split:not(.equal),#single .split{grid-template-columns:1fr}
+ .split:not(.equal),#single .split,#single .split.reward,.split.runScale{grid-template-columns:1fr}
  .split:not(.equal) .plot{max-width:620px;margin:auto}
  .run .definitions{padding:0;border:0}
  .bar{grid-template-columns:58px 1fr 65px}
@@ -144,6 +153,10 @@ footer{margin-bottom:24px}
  td,th,.tasklist th,.tasklist td,.uni td,.uni th{padding:10px 8px}
  table,thead th,#overview table,#gSummary table,#rTable table{font-size:13px}
  #overview td,#overview th{width:auto;padding:10px 5px}
+ #singleTasks td,#singleTasks th{padding:9px 4px;font-size:12px;min-width:0}
+ #singleTasks .task{max-width:21vw;white-space:normal;text-align:left;overflow-wrap:anywhere}
+ .reward td,.reward th{font-size:13px;padding:9px 6px}
+ #single .split.reward{gap:19px}
  .legend{gap:9px 12px}
  .legend span{font-size:12px}
  .plot svg text{font-size:14px}
@@ -159,11 +172,13 @@ footer{margin-bottom:24px}
 }
 .tabs{flex-wrap:wrap}
 @media(max-width:460px){
+ #rTable th,#rTable td{padding-inline:6px;font-size:12px}
  #rPhase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.84fr);width:100%}
  #rPhase button:last-child{grid-area:1/3/3/4}
  #rPhase button{padding:5px 4px}
  .tabs button{font-size:12px;padding-inline:7px}
  #overview td,#overview th{font-size:12px;padding-inline:4px}
+ .reward td,.reward th{font-size:12px;padding-inline:3px}
  .links{gap:12px}
  #sPhase,#gPhase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
  #sPhase button,#gPhase button{padding-inline:1px}
