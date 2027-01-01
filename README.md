@@ -1,10 +1,16 @@
 # ResultOfRWM
 
-**2026-12-28 · [把八个单任务策略蒸馏到两个模型](https://iairplane.github.io/ResultOfRWM/reports/2026-12-28/)**
+**2027-01-01 · [从单任务到统一策略](https://iairplane.github.io/ResultOfRWM/reports/2027-01-01/)**
+
+31 个任务，SAC、DR.Q、WIMLE 三种算法，原版、NJ、RJ、OJ 四种配置。372 组完成原场景测试，359 组有新场景复评。RJ/OJ 分组模型在新场景的平均成功率为 19.32%，同样分组的 WIMLE 为 14.03%，NJ 为 15.19%。
+
+[单任务总表](reports/2027-01-01/single-task.xlsx) · [分组蒸馏](https://iairplane.github.io/ResultOfRWM/reports/2027-01-01/#groups) · [统一模型训练曲线](https://iairplane.github.io/ResultOfRWM/reports/2027-01-01/#unified) · [实验数据](reports/2027-01-01/measurements.zip)
+
+**2026-12-28 · [把八个单任务策略蒸馏到两个模型](https://iairplane.github.io/ResultOfRWM/reports/2026-12-28/eight-tasks.html)**
 
 RJ、OJ 各用一个学生模型学习四项任务。每组从同一份 DAgger 权重续训 15,000 次，在相同测试场景下，DAgger + MoE 比单独续训 DAgger 多成功 48 回合。八项平均成功率从 62.13% 提高到 68.13%。
 
-[验证成功率曲线](https://iairplane.github.io/ResultOfRWM/reports/2026-12-28/#curves) · [曲线数据](reports/2026-12-28/curves.csv) · [逐项测试结果](reports/2026-12-28/results.csv)
+[验证成功率曲线](https://iairplane.github.io/ResultOfRWM/reports/2026-12-28/eight-tasks.html#curves) · [曲线数据](reports/2026-12-28/curves.csv) · [逐项测试结果](reports/2026-12-28/results.csv)
 
 **2026-12-26 · [蒸馏的几种尝试](https://iairplane.github.io/ResultOfRWM/reports/2026-12-26/)**
 
@@ -14,7 +20,7 @@ RJ 和 OJ 各用一个学生模型执行四项任务。按验证集选点后，�
 
 [2026-12-23 · 六任务统一模型结果](https://iairplane.github.io/ResultOfRWM/reports/2026-12-23/)
 
-## 单任务结果
+## 前期单任务结果 · 2026-12-17
 
 HumanoidBench 31 个环境的完整结果：DR.Q 四方法与 WIMLE 五方法，共 279 组训练、558 项百回合评估、62 张训练曲线和 558 段代表视频。
 
